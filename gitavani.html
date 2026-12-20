@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गीतावाणी – श्रीमद्भगवद्गीता सुनें</title>
+<style>
+:root{--cream:#fff8ec;--paper:#fffdf8;--ink:#2b1a0e;--mut:#7a6552;--saf:#e8690b;--saf2:#f5a623;--maroon:#6b1d1d;--line:#f0dfc4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Devanagari",system-ui,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:210px;line-height:1.55}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 5%}
+.logo{font-weight:800;font-size:1.25rem;color:var(--maroon)}.logo span{color:var(--saf)}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--saf)}
+.hero{text-align:center;padding:60px 6% 50px;background:radial-gradient(circle at 50% 0,#ffe3b0,#fff8ec 70%)}
+.om{font-size:4rem;color:var(--saf);line-height:1}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);color:var(--maroon);margin:10px 0}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 22px}
+.quote{font-style:italic;color:var(--maroon);background:var(--paper);border-left:4px solid var(--saf);max-width:560px;margin:0 auto 24px;padding:12px 16px;text-align:left;border-radius:8px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--saf2),var(--saf));color:#fff;border:0;border-radius:50px;padding:13px 30px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(232,105,11,.3)}
+.stats{display:flex;justify-content:center;gap:34px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.6rem;color:var(--saf)}.stats small{color:var(--mut)}
+section{max-width:1050px;margin:auto;padding:40px 5%}
+h2{font-size:1.6rem;color:var(--maroon);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ch{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:.2s;position:relative}
+.ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(107,29,29,.12);border-color:var(--saf2)}
+.ch.on{border-color:var(--saf);background:#fff1d9}
+.n{width:38px;height:38px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.ch h3{font-size:1.08rem;color:var(--maroon)}.ch .en{font-size:.82rem;color:var(--mut)}.ch .vs{font-size:.8rem;color:var(--saf);margin-top:6px;font-weight:600}
+.about{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 5%}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#2b1a0e;color:#fff4de;border-top:3px solid var(--saf);padding:10px 14px}
+#bar .in{max-width:860px;margin:auto}
+#now{text-align:center;font-size:.8rem;color:#e9c48a}
+#txt{min-height:58px;max-height:100px;overflow:auto;text-align:center;margin:4px 0;font-size:.95rem}
+#txt .s{color:#ffc766;font-size:1.05rem}
+#st{text-align:center;font-size:.78rem;color:#ff9d6b;min-height:16px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:10px}
+.ctl button{background:#4a3220;color:#fff;border:0;border-radius:50px;padding:9px 15px;font-size:1rem;cursor:pointer}
+.ctl .p{background:linear-gradient(135deg,var(--saf2),var(--saf));font-weight:700;padding:10px 24px}
+.opt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;font-size:.78rem}
+select,input[type=number]{background:#4a3220;color:#fff;border:0;border-radius:8px;padding:4px 6px}
+input[type=number]{width:58px}
+</style>
+</head>
+<body>
+<nav><div class="logo">🕉️ गीता<span>वाणी</span></div><div><a href="#top">होम</a><a href="#adhyay">अध्याय</a><a href="#about">परिचय</a></div></nav>
+
+<div class="hero" id="top">
+<div class="om">ॐ</div>
+<h1>श्रीमद्भगवद्गीता सुनें</h1>
+<p>सभी 18 अध्याय, 700 श्लोक – श्लोक और हिंदी अर्थ के साथ, कहीं भी, कभी भी।</p>
+<div class="quote">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>— अध्याय 2, श्लोक 47</div>
+<button class="btn" id="heroPlay">▶ अध्याय 1 से सुनना शुरू करें</button>
+<div class="stats"><div><b>18</b><small>अध्याय</small></div><div><b>700</b><small>श्लोक</small></div><div><b>2</b><small>भाषा (संस्कृत + हिंदी)</small></div></div>
+</div>
+
+<section id="adhyay">
+<h2>सभी अध्याय</h2>
+<p class="sub">किसी भी अध्याय पर टैप करें, सुनना तुरंत शुरू हो जाएगा।</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="about">
+<div class="about">
+<h2>गीता के बारे में</h2>
+<p>श्रीमद्भगवद्गीता महाभारत के भीष्म पर्व का हिस्सा है, जिसमें कुरुक्षेत्र के युद्धक्षेत्र में भगवान श्रीकृष्ण ने अर्जुन को कर्म, ज्ञान और भक्ति का उपदेश दिया। इसमें 18 अध्याय और लगभग 700 श्लोक हैं।</p>
+</div>
+</section>
+<footer>गीतावाणी • श्लोक डेटा: ओपन-सोर्स Bhagavad Gita API • 🙏 जय श्री कृष्ण</footer>
+
+<div id="bar"><div class="in">
+<div id="now">कोई अध्याय चुनें</div>
+<div id="txt"></div>
+<div id="st"></div>
+<div class="ctl"><button id="prev">⏮</button><button class="p" id="play">▶ सुनें</button><button id="next">⏭</button><input type="number" id="vn" min="1" value="1" title="श्लोक संख्या"></div>
+<div class="opt">
+<label>सुनना: <select id="mode"><option value="both">श्लोक + अर्थ</option><option value="sk">सिर्फ श्लोक</option><option value="hi">सिर्फ अर्थ</option></select></label>
+<label>स्पीड: <select id="rate"><option value=".7">धीमी</option><option value=".85" selected>सामान्य</option><option value="1">तेज़</option></select></label>
+</div></div></div>
+
+<script>
+// Real mp3 ho to yahan folder URL daalo (BASE/2/47.mp3). Khali = browser ki Hindi voice.
+const AUDIO_BASE="";
+const APIS=["https://bhagavadgitaapi.in/slok/","https://vedicscriptures.github.io/slok/"];
+
+const CH=[["अर्जुनविषादयोग","Arjuna Vishada Yoga",47],["सांख्ययोग","Sankhya Yoga",72],["कर्मयोग","Karma Yoga",43],["ज्ञानकर्मसंन्यासयोग","Jnana Karma Sanyasa Yoga",42],["कर्मसंन्यासयोग","Karma Sanyasa Yoga",29],["आत्मसंयमयोग","Dhyana Yoga",47],["ज्ञानविज्ञानयोग","Jnana Vijnana Yoga",30],["अक्षरब्रह्मयोग","Aksara Brahma Yoga",28],["राजविद्याराजगुह्ययोग","Raja Vidya Yoga",34],["विभूतियोग","Vibhuti Yoga",42],["विश्वरूपदर्शनयोग","Vishwarupa Darshana Yoga",55],["भक्तियोग","Bhakti Yoga",20],["क्षेत्रक्षेत्रज्ञविभागयोग","Kshetra Kshetrajna Yoga",35],["गुणत्रयविभागयोग","Gunatraya Vibhaga Yoga",27],["पुरुषोत्तमयोग","Purushottama Yoga",20],["दैवासुरसम्पद्विभागयोग","Daivasura Sampad Yoga",24],["श्रद्धात्रयविभागयोग","Shraddhatraya Yoga",28],["मोक्षसंन्यासयोग","Moksha Sanyasa Yoga",78]];
+const $=id=>document.getElementById(id);
+let ch=0,v=1,playing=false,token=0,cache={};
+const audio=new Audio();
+
+$("grid").innerHTML=CH.map((c,i)=>`<div class="ch" data-i="${i+1}"><div class="n">${i+1}</div><h3>${c[0]}</h3><div class="en">${c[1]}</div><div class="vs">${c[2]} श्लोक</div></div>`).join("");
+$("grid").onclick=e=>{const d=e.target.closest(".ch");if(d)start(+d.dataset.i,1)};
+$("heroPlay").onclick=()=>start(1,1);
+
+function mark(){document.querySelectorAll(".ch").forEach(d=>d.classList.toggle("on",+d.dataset.i===ch));
+$("now").textContent=ch?`अध्याय ${ch} – ${CH[ch-1][0]} • श्लोक ${v}/${CH[ch-1][2]}`:"कोई अध्याय चुनें";$("vn").value=v}
+
+function unlock(){try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  audio.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";audio.play().catch(()=>{})}
+
+async function fetchOne(base,c,n){
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
+  try{const r=await fetch(base+c+"/"+n+"/",{signal:ctl.signal});if(!r.ok)throw new Error(r.status);return await r.json()}
+  finally{clearTimeout(to)}
+}
+async function getVerse(c,n){
+  const k=c+"_"+n;if(cache[k])return cache[k];
+  let d=null,err;
+  for(const b of APIS){try{d=await fetchOne(b,c,n);if(d&&d.slok)break}catch(e){err=e}}
+  if(!d||!d.slok)throw err||new Error("no data");
+  const hi=(d.tej&&d.tej.ht)||(d.rams&&d.rams.ht)||(d.chinmay&&d.chinmay.hc)||(d.siva&&d.siva.et)||"";
+  return cache[k]={sk:d.slok.trim(),hi:hi.trim()};
+}
+
+function speak(text,t){
+  return new Promise(res=>{
+    if(!text||t!==token)return res();
+    const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=+$("rate").value;
+    const vs=speechSynthesis.getVoices().filter(x=>x.lang.replace("_","-").startsWith("hi"));
+    if(vs.length)u.voice=vs[0];
+    const t0=Date.now();
+    u.onend=()=>{if(Date.now()-t0<300&&text.length>20)$("st").textContent="⚠ इस डिवाइस में हिंदी आवाज़ नहीं मिली (Settings → Accessibility → Spoken Content → Voices → Hindi)";res()};
+    u.onerror=()=>res();
+    speechSynthesis.speak(u);
+  });
+}
+function mp3(url){return new Promise(res=>{audio.onended=audio.onerror=()=>res();audio.src=url;audio.playbackRate=+$("rate").value;audio.play().catch(()=>res())})}
+
+async function loop(){
+  const t=++token;
+  while(playing&&t===token){
+    mark();$("st").textContent="श्लोक लोड हो रहा है…";
+    let d=null;
+    try{d=await getVerse(ch,v);$("st").textContent=""}
+    catch(e){$("st").textContent="❌ श्लोक लोड नहीं हुआ। इंटरनेट देखें, या फ़ाइल को Netlify/GitHub Pages पर डालकर खोलें। (⏸ दबाकर फिर ▶ दबाएं)";playing=false;$("play").textContent="▶ सुनें";return}
+    if(t!==token)return;
+    const m=$("mode").value;
+    $("txt").innerHTML=(m!=="hi"?`<div class="s">${d.sk.replace(/\n/g,"<br>")}</div>`:"")+(m!=="sk"?`<div>${d.hi}</div>`:"");
+    if(v<CH[ch-1][2])getVerse(ch,v+1).catch(()=>{});
+    if(AUDIO_BASE)await mp3(`${AUDIO_BASE}/${ch}/${v}.mp3`);
+    else{if(m!=="hi")await speak(d.sk,t);if(m!=="sk")await speak(d.hi,t)}
+    if(t!==token)return;
+    if(v<CH[ch-1][2])v++;else if(ch<18){ch++;v=1}else{playing=false;$("play").textContent="▶ सुनें";return}
+  }
+}
+function stop(){token++;speechSynthesis.cancel();audio.pause()}
+function start(c,n){unlock();stop();ch=c;v=n;playing=true;$("play").textContent="⏸ रोकें";setTimeout(loop,150)}
+$("play").onclick=()=>{if(!ch)return start(1,1);if(playing){playing=false;stop();$("play").textContent="▶ सुनें"}else{unlock();playing=true;$("play").textContent="⏸ रोकें";loop()}};
+$("next").onclick=()=>{if(!ch)return start(1,1);let c=ch,n=v;if(n<CH[c-1][2])n++;else if(c<18){c++;n=1}start(c,n)};
+$("prev").onclick=()=>{if(!ch)return start(1,1);let c=ch,n=v;if(n>1)n--;else if(c>1){c--;n=CH[c-1][2]}start(c,n)};
+$("vn").onchange=()=>{if(ch)start(ch,Math.min(Math.max(+$("vn").value||1,1),CH[ch-1][2]))};
+$("mode").onchange=()=>{if(playing)start(ch,v)};
+</script>
+</body>
+</html>
